@@ -1,0 +1,12 @@
+{
+  "description": "Stay on FREE plan; metered use is paid from promotional credits first.",
+  "account_plan_type": "FREE",
+  "promotional_credit_usd": 100.0,
+  "project_spend_cap_usd": 25.0,
+  "stop_reserve_usd": 5.0,
+  "default_glue_run_estimate_usd": 0.25,
+  "max_single_operation_estimate_usd": 1.0,
+  "glue_dpu_hour_rate_usd_apse2": 0.44,
+  "glue_workers": 2,
+  "notes": "Project cap is conservative (docs architecture $3–15). Never upgrade to Paid plan without explicit user approval."
+}

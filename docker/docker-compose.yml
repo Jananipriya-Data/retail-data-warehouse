@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: retail-oltp
+    environment:
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: retail_dev_only
+      POSTGRES_DB: retail_oltp
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./init-sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retail -d retail_oltp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

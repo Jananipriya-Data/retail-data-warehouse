@@ -1,0 +1,36 @@
+{
+  "common": {
+    "GlueVersion": "4.0",
+    "WorkerType": "G.1X",
+    "NumberOfWorkers": 2,
+    "MaxRetries": 0,
+    "Timeout": 30
+  },
+  "jobs": [
+  {
+    "Name": "retail_01_raw_to_bronze",
+    "Script": "scripts/glue/jobs/job_01_raw_to_bronze.py",
+    "Parameters": ["BUCKET_NAME", "SOURCE_ID", "RUN_ID"]
+  },
+  {
+    "Name": "retail_02_bronze_to_silver_cdc",
+    "Script": "scripts/glue/jobs/job_02_bronze_to_silver_cdc.py",
+    "Parameters": ["BUCKET_NAME", "SOURCE_ID", "RUN_ID"]
+  },
+  {
+    "Name": "retail_03_silver_to_gold_dims",
+    "Script": "scripts/glue/jobs/job_03_silver_to_gold_dims.py",
+    "Parameters": ["BUCKET_NAME", "SOURCE_ID", "RUN_ID"]
+  },
+  {
+    "Name": "retail_04_silver_to_gold_facts",
+    "Script": "scripts/glue/jobs/job_04_silver_to_gold_facts.py",
+    "Parameters": ["BUCKET_NAME", "SOURCE_ID", "RUN_ID"]
+  },
+  {
+    "Name": "retail_05_dq_and_reconcile",
+    "Script": "scripts/glue/jobs/job_05_dq_and_reconcile.py",
+    "Parameters": ["BUCKET_NAME", "RUN_ID"]
+  }
+]
+}
